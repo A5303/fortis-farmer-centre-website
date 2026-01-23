@@ -1,81 +1,40 @@
 ﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
 import { Send, Building2, Package, Calendar, MessageSquare } from "lucide-react";
 
+// All products from your products page
 const products = [
   { id: "avocados", name: "Hass Avocados" },
-  { id: "beans", name: "French Beans" },
+  { id: "french-beans", name: "French Beans" },
   { id: "tomatoes", name: "Fresh Tomatoes" },
-  { id: "other", name: "Other (specify below)" },
+  { id: "snow-peas", name: "Snow Peas" },
+  { id: "baby-corn", name: "Baby Corn" },
+  { id: "bell-peppers", name: "Bell Peppers" },
+  { id: "courgettes", name: "Courgettes/Zucchini" },
+  { id: "bananas", name: "Bananas" },
+  { id: "mangoes", name: "Mangoes" },
+  { id: "passion-fruit", name: "Passion Fruit" },
+  { id: "pawpaw", name: "Pawpaw/Papaya" },
+  { id: "sweet-potatoes", name: "Sweet Potatoes" },
+  { id: "kale", name: "Kale/Sukuma Wiki" },
+  { id: "cabbage", name: "Cabbage" },
+  { id: "spinach", name: "Spinach" },
+  { id: "irish-potatoes", name: "Irish Potatoes" },
+  { id: "carrots", name: "Carrots" },
+  { id: "goat-meat", name: "Goat Meat" },
+  { id: "chicken", name: "Chicken (Broilers)" },
+  { id: "eggs", name: "Eggs" },
+  { id: "pigs", name: "Pigs" },
+  { id: "rabbit-meat", name: "Rabbit Meat" },
+  { id: "goats", name: "Goats" },
+  { id: "rice", name: "Mwea Rice" },
+  { id: "dry-beans", name: "Dry Beans" },
+  { id: "green-grams", name: "Green Grams" },
+  { id: "other", name: "Other (specify in notes)" },
 ];
 
 export default function Quote() {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    companyName: "",
-    contactName: "",
-    email: "",
-    phone: "",
-    products: [] as string[],
-    volumeMonthly: "",
-    contractLength: "",
-    deliveryLocation: "",
-    additionalNotes: "",
-  });
-
-  const handleProductToggle = (productId: string) => {
-    setFormData(prev => ({
-      ...prev,
-      products: prev.products.includes(productId)
-        ? prev.products.filter(p => p !== productId)
-        : [...prev.products, productId]
-    }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Basic validation
-    if (!formData.companyName.trim() || !formData.email.trim() || !formData.phone.trim()) {
-      toast({
-        title: "Please fill in required fields",
-        description: "Company name, email, and phone are required.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (formData.products.length === 0) {
-      toast({
-        title: "Please select at least one product",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Simulate form submission
-    toast({
-      title: "Quote Request Submitted!",
-      description: "Our team will contact you within 24 hours.",
-    });
-
-    // Reset form
-    setFormData({
-      companyName: "",
-      contactName: "",
-      email: "",
-      phone: "",
-      products: [],
-      volumeMonthly: "",
-      contractLength: "",
-      deliveryLocation: "",
-      additionalNotes: "",
-    });
-  };
-
   return (
     <div className="min-h-screen">
       <Header />
@@ -84,7 +43,7 @@ export default function Quote() {
         <section className="py-16 bg-primary">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl">
-              <span className="text-gold font-semibold text-sm uppercase tracking-wider"></span>
+              <span className="text-gold font-semibold text-sm uppercase tracking-wider">Get a Quote</span>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-primary-foreground mt-4 mb-6">
                 Partner With Us
               </h1>
@@ -100,7 +59,11 @@ export default function Quote() {
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto">
-              <form onSubmit={handleSubmit} className="bg-card rounded-2xl p-8 shadow-elevated">
+              <form 
+                action="https://formspree.io/f/mzdegzow" 
+                method="POST"
+                className="bg-card rounded-2xl p-8 shadow-elevated"
+              >
                 <h2 className="font-serif text-2xl font-bold text-foreground mb-8">
                   Partnership Inquiry Form
                 </h2>
@@ -114,26 +77,26 @@ export default function Quote() {
                   
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
+                      <label htmlFor="companyName" className="block text-sm font-medium text-foreground mb-2">
                         Company Name *
                       </label>
                       <input
+                        id="companyName"
+                        name="companyName"
                         type="text"
-                        value={formData.companyName}
-                        onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                         placeholder="Your Company Ltd"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
+                      <label htmlFor="contactName" className="block text-sm font-medium text-foreground mb-2">
                         Contact Name
                       </label>
                       <input
+                        id="contactName"
+                        name="contactName"
                         type="text"
-                        value={formData.contactName}
-                        onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                         placeholder="John Doe"
                       />
@@ -142,26 +105,26 @@ export default function Quote() {
 
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
+                      <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
                         Email Address *
                       </label>
                       <input
+                        id="email"
+                        name="email"
                         type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                         placeholder="john@company.com"
                         required
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
+                      <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
                         Phone Number *
                       </label>
                       <input
+                        id="phone"
+                        name="phone"
                         type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                         placeholder="+254 700 000 000"
                         required
@@ -178,20 +141,24 @@ export default function Quote() {
                   </h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {products.map((product) => (
-                      <button
-                        key={product.id}
-                        type="button"
-                        onClick={() => handleProductToggle(product.id)}
-                        className={`p-4 rounded-lg border-2 text-sm font-medium transition-all ${
-                          formData.products.includes(product.id)
-                            ? "border-gold bg-gold/10 text-foreground"
-                            : "border-border bg-background text-muted-foreground hover:border-gold/50"
-                        }`}
-                      >
-                        {product.name}
-                      </button>
+                      <div key={product.id} className="relative">
+                        <input
+                          type="checkbox"
+                          id={`product-${product.id}`}
+                          name="products"
+                          value={product.name}
+                          className="hidden peer"
+                        />
+                        <label
+                          htmlFor={`product-${product.id}`}
+                          className="block p-4 rounded-lg border-2 text-sm font-medium text-center cursor-pointer transition-all border-border bg-background text-muted-foreground hover:border-gold/50 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-foreground"
+                        >
+                          {product.name}
+                        </label>
+                      </div>
                     ))}
                   </div>
+                  <input type="hidden" name="formType" value="quote" />
                 </div>
 
                 {/* Volume & Contract */}
@@ -203,12 +170,12 @@ export default function Quote() {
                   
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
+                      <label htmlFor="volumeMonthly" className="block text-sm font-medium text-foreground mb-2">
                         Estimated Monthly Volume (kg)
                       </label>
                       <select
-                        value={formData.volumeMonthly}
-                        onChange={(e) => setFormData({ ...formData, volumeMonthly: e.target.value })}
+                        id="volumeMonthly"
+                        name="volumeMonthly"
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                       >
                         <option value="">Select volume range</option>
@@ -220,12 +187,12 @@ export default function Quote() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">
+                      <label htmlFor="contractLength" className="block text-sm font-medium text-foreground mb-2">
                         Preferred Contract Length
                       </label>
                       <select
-                        value={formData.contractLength}
-                        onChange={(e) => setFormData({ ...formData, contractLength: e.target.value })}
+                        id="contractLength"
+                        name="contractLength"
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                       >
                         <option value="">Select duration</option>
@@ -239,13 +206,13 @@ export default function Quote() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
+                    <label htmlFor="deliveryLocation" className="block text-sm font-medium text-foreground mb-2">
                       Delivery Location
                     </label>
                     <input
+                      id="deliveryLocation"
+                      name="deliveryLocation"
                       type="text"
-                      value={formData.deliveryLocation}
-                      onChange={(e) => setFormData({ ...formData, deliveryLocation: e.target.value })}
                       className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                       placeholder="City, Country or Port"
                     />
@@ -259,15 +226,18 @@ export default function Quote() {
                     Additional Requirements
                   </h3>
                   <textarea
-                    value={formData.additionalNotes}
-                    onChange={(e) => setFormData({ ...formData, additionalNotes: e.target.value })}
+                    id="additionalNotes"
+                    name="additionalNotes"
                     rows={4}
                     className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground resize-none"
                     placeholder="Any specific requirements, quality standards, packaging preferences, etc."
                   />
                 </div>
 
-                <Button type="submit" className="w-full bg-gold hover:bg-gold/90 text-foreground font-semibold h-12">
+                <Button 
+                  type="submit" 
+                  className="w-full bg-gold hover:bg-gold/90 text-foreground font-semibold h-12"
+                >
                   <Send className="w-5 h-5 mr-2" />
                   Submit Partnership Request
                 </Button>

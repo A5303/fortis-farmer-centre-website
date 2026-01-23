@@ -1,49 +1,13 @@
 ﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
 import { MapPin, Phone, Mail, Clock, MessageCircle, Send } from "lucide-react";
 
 export default function Contact() {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: "",
-  });
-
   const handleWhatsAppClick = () => {
     const phoneNumber = "254704575210";
     const message = encodeURIComponent("Hello, I'm interested in joining Fortis Farmer Centre's enclosed supply circuit.");
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      toast({
-        title: "Please fill in required fields",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    });
   };
 
   return (
@@ -77,7 +41,6 @@ export default function Contact() {
                 </h2>
 
                 <div className="space-y-6 mb-10">
-
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center shrink-0">
                       <Phone className="w-6 h-6 text-gold" />
@@ -120,9 +83,9 @@ export default function Contact() {
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Office</h3>
                       <p className="text-muted-foreground text-sm">
-                        Murang’a, Kenya<br />
+                        Murang'a, Kenya<br />
                         Fortis Business Park, Maragwa; 
-                        Off Kenol-Murang’a Road<br />
+                        Off Kenol-Murang'a Road<br />
                         (Farm visits by appointment)
                       </p>
                     </div>
@@ -143,21 +106,24 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Contact Form */}
+              {/* Contact Form - SIMPLE HTML FORM */}
               <div className="bg-card rounded-2xl p-8 shadow-elevated">
                 <h2 className="font-serif text-2xl font-bold text-foreground mb-6">
                   Send Us a Message
                 </h2>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form 
+                  action="https://formspree.io/f/mzdegzow" 
+                  method="POST"
+                  className="space-y-5"
+                >
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">
                       Your Name *
                     </label>
                     <input
                       type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      name="name"
                       className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                       placeholder="John Doe"
                       required
@@ -171,8 +137,7 @@ export default function Contact() {
                       </label>
                       <input
                         type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        name="email"
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                         placeholder="john@company.com"
                         required
@@ -184,8 +149,7 @@ export default function Contact() {
                       </label>
                       <input
                         type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        name="phone"
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                         placeholder="+254 700 000 000"
                       />
@@ -197,8 +161,7 @@ export default function Contact() {
                       Subject
                     </label>
                     <select
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      name="subject"
                       className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                     >
                       <option value="">Select a topic</option>
@@ -215,8 +178,7 @@ export default function Contact() {
                       Message *
                     </label>
                     <textarea
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      name="message"
                       rows={5}
                       className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground resize-none"
                       placeholder="How can we help you?"

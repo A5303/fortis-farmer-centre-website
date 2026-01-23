@@ -68,7 +68,7 @@ export default function Hero() {
             }`}
             style={{ transitionDelay: '500ms' }}
           >
-            Fortis Farmer Centre operates an enclosed food supply circuit connecting farms, collection centers, 
+            Fortis Farmer Centre operates a ONE-STOP SHOP connecting farms, collection centers, 
             central stores, and end users. Every product is traceable from farm to table with strict quality control.
           </p>
 
@@ -124,14 +124,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Simple Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-        <div className="relative">
-          <div className="w-10 h-14 rounded-full border border-cream/20 flex items-start justify-center p-2">
-            <div className="w-1.5 h-4 rounded-full bg-gold animate-bounce" />
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

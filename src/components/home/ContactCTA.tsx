@@ -14,7 +14,7 @@ export default function ContactCTA() {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-6">
-            Ready to Join Our Circuit?
+            Ready to Join Us?
           </h2>
           <p className="text-muted-foreground text-lg mb-10 max-w-2xl mx-auto">
             Whether you're a farmer, buyer, or supplier—become part of our organized, fair, and disciplined 
