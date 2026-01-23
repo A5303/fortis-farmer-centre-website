@@ -61,7 +61,7 @@ export default function Header() {
           </Button>
           <Link to="/quote">
             <Button variant="gold" size="sm">
-              Partner With Us
+            Partner With Us
             </Button>
           </Link>
         </div>
@@ -100,7 +100,7 @@ export default function Header() {
               </Button>
               <Link to="/quote">
                 <Button variant="gold" className="w-full">
-                  Join Our Circuit
+                Partner With Us
                 </Button>
               </Link>
             </div>

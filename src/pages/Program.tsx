@@ -55,7 +55,7 @@ const benefits = [
   },
   {
     icon: Calendar,
-    title: "Guaranteed Supply Of Upto  Months",
+    title: "Guaranteed Supply Of Upto 36 Months",
     description: "Reserved capacity ensures your orders are fulfilled even during peak demand or shortage periods.",
   },
   {
@@ -70,9 +70,6 @@ const benefits = [
   },
 ];
 
-const tiers = [
-
-];
 
 export default function Program() {
 
@@ -165,10 +162,6 @@ export default function Program() {
 
               {/* Disconnection indicator */}
               <div className="mt-8 flex justify-center">
-                <div className="flex items-center gap-2 px-4 py-2 bg-destructive/10 border border-destructive/30 rounded-full">
-                  <AlertTriangle className="w-4 h-4 text-destructive" />
-                  <span className="text-destructive text-sm font-medium">No connection back to farmers</span>
-                </div>
               </div>
             </div>
 
