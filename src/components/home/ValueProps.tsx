@@ -3,87 +3,66 @@ import { Shield, MapPin, Award, Clock, Truck, Users } from "lucide-react";
 const valueProps = [
   {
     icon: Shield,
-    title: "36-Month Guarantee",
-    description: "Lock in your supply with our industry-leading long-term commitment. Price stability and guaranteed volumes.",
+    title: "Organized System",
+    description: "A structured, vertically integrated loop connecting farms to collection centers to central stores to end users.",
   },
   {
     icon: MapPin,
     title: "Full Traceability",
-    description: "Track every shipment back to the exact farm and harvest date. Complete transparency from field to facility.",
+    description: "Track every product back to the exact farm and harvest date. Complete transparency from field to table.",
   },
   {
     icon: Award,
-    title: "Certified Quality",
-    description: "GlobalG.A.P and KEPHIS certified operations. International standards, Kenyan excellence.",
+    title: "Fair Partnerships",
+    description: "Equitable relationships with farmers and certified suppliers. Everyone in the circuit benefits fairly.",
   },
   {
     icon: Clock,
-    title: "Reliable Delivery",
-    description: "Consistent supply schedules tailored to your operations. Never miss a production deadline.",
+    title: "Disciplined Quality",
+    description: "Strict quality control at each transfer point. Consistency you can rely on, every single time.",
   },
   {
     icon: Truck,
-    title: "Bulk Specialists",
-    description: "Optimized for large-volume orders. Competitive pricing that scales with your business.",
+    title: "Seamless Flow",
+    description: "Enclosed circuit ensures supply consistency for bulk buyers and local consumers alike.",
   },
   {
     icon: Users,
-    title: "Dedicated Support",
-    description: "Your personal account manager ensures seamless communication and issue resolution.",
+    title: "Ethical Model",
+    description: "Sustainable partnerships that create value across the entire supply chain ecosystem.",
   },
 ];
 
 export default function ValueProps() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-24 bg-secondary">
       <div className="container mx-auto px-4">
-        {/* Section Header - Match image exactly */}
-        <div className="text-center mb-16">
-          <h3 className="text-gray-500 text-sm uppercase tracking-wider font-medium mb-4">
-            WHY PARTNER WITH US
-          </h3>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-            Built for B2B Excellence
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="text-gold font-semibold text-sm uppercase tracking-wider">Our Core Values</span>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mt-4 mb-6">
+            Organized · Fair · Disciplined
           </h2>
-          <p className="text-gray-600 text-lg max-w-3xl mx-auto">
-            We understand the unique challenges of bulk procurement. Our systems are designed to give you confidence, consistency, and control.
+          <p className="text-muted-foreground text-lg">
+            Our enclosed supply circuit model ensures every stakeholder—from farmer to consumer—experiences 
+            transparency, quality, and fair value.
           </p>
         </div>
 
-        {/* First 3 Value Props - Match the 3-column layout in image */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {valueProps.slice(0, 3).map((prop, index) => (
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {valueProps.map((prop, index) => (
             <div
               key={index}
-              className="text-center px-6 py-8 border border-gray-200 rounded-xl hover:border-emerald-500 transition-colors"
+              className="group bg-card rounded-2xl p-8 shadow-card hover:shadow-elevated transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-6">
-                <prop.icon className="w-8 h-8 text-emerald-600" />
+              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
+                <prop.icon className="w-7 h-7 text-primary group-hover:text-gold transition-colors" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
+              <h3 className="font-serif text-xl font-semibold text-foreground mb-3">
                 {prop.title}
               </h3>
-              <p className="text-gray-600 leading-relaxed">
-                {prop.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Optional: Add the next 3 as a second row if needed */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {valueProps.slice(3).map((prop, index) => (
-            <div
-              key={index + 3}
-              className="text-center px-6 py-8 border border-gray-200 rounded-xl hover:border-emerald-500 transition-colors"
-            >
-              <div className="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-6">
-                <prop.icon className="w-8 h-8 text-emerald-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
-                {prop.title}
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed">
                 {prop.description}
               </p>
             </div>

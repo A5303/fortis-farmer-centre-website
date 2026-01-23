@@ -8,6 +8,13 @@ export default function Footer() {
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
 
+ const scrollToTop = () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    };
+
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 py-16">
@@ -24,15 +31,16 @@ export default function Footer() {
                 { name: "Traceability", href: "/traceability" },
                 { name: "Quality Standards", href: "/quality" },
                 { name: "Request Quote", href: "/quote" },
-              ].map((link) => (
-                <li key={link.name}>
-                  <Link
-                    to={link.href}
-                    className="text-primary-foreground/80 hover:text-gold transition-colors text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
+               ].map((link) => (
+              <li key={link.name}>
+                <Link
+                  to={link.href}
+                  onClick={scrollToTop} // Simple - always scroll to top when clicked
+                  className="text-primary-foreground/80 hover:text-gold transition-colors text-sm"
+                >
+                  {link.name}
+                </Link>
+              </li>
               ))}
             </ul>
           </div>

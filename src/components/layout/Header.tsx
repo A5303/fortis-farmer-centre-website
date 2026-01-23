@@ -1,12 +1,12 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Products", href: "/products" },
-  { name: "36-Month Program", href: "/program" },
+  { name: "Supply Circuit", href: "/program" },
   { name: "Traceability", href: "/traceability" },
   { name: "Quality", href: "/quality" },
   { name: "Contact", href: "/contact" },
@@ -17,8 +17,8 @@ export default function Header() {
   const location = useLocation();
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = "254722221133";
-    const message = encodeURIComponent("Hello, I'm interested in bulk produce from Direct Farm Supply.");
+    const phoneNumber = "254704575210";
+    const message = encodeURIComponent("Hello, I'm interested in Fortis Farmer Centre's food supply system.");
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
 
@@ -31,8 +31,8 @@ export default function Header() {
             <span className="text-primary-foreground font-serif font-bold text-lg">FFC</span>
           </div>
           <div className="flex flex-col">
-            <span className="font-serif font-bold text-lg text-foreground leading-tight">Fortis Farmers Centre</span>
-            <span className="text-xs text-muted-foreground">Premium Kenyan Produce</span>
+            <span className="font-serif font-bold text-lg text-foreground leading-tight">Fortis Farmer Centre</span>
+            <span className="text-xs text-muted-foreground">Farm to Table, Organized & Fair</span>
           </div>
         </Link>
 
@@ -61,7 +61,7 @@ export default function Header() {
           </Button>
           <Link to="/quote">
             <Button variant="gold" size="sm">
-              Request Quote
+              Partner With Us
             </Button>
           </Link>
         </div>
@@ -100,7 +100,7 @@ export default function Header() {
               </Button>
               <Link to="/quote">
                 <Button variant="gold" className="w-full">
-                  Request Quote
+                  Join Our Circuit
                 </Button>
               </Link>
             </div>

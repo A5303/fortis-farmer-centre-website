@@ -2,8 +2,8 @@
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { useToast } from "@/hooks/use-toast" 
-import { Send, Building2, User, Mail, Phone, Package, Calendar, MessageSquare } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Send, Building2, Package, Calendar, MessageSquare } from "lucide-react";
 
 const products = [
   { id: "avocados", name: "Hass Avocados" },
@@ -84,13 +84,13 @@ export default function Quote() {
         <section className="py-16 bg-primary">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl">
-              <span className="text-gold font-semibold text-sm uppercase tracking-wider">Request for Quote</span>
+              <span className="text-gold font-semibold text-sm uppercase tracking-wider"></span>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-primary-foreground mt-4 mb-6">
-                Get Your Bulk Quote
+                Partner With Us
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                Tell us about your requirements and we'll provide a customized quote within 24 hours. 
-                Our team is ready to help you secure your produce supply.
+                Tell us about your requirements and we'll show you how our enclosed supply circuit 
+                can serve your needs. Fair pricing, consistent quality, full traceability.
               </p>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function Quote() {
             <div className="max-w-3xl mx-auto">
               <form onSubmit={handleSubmit} className="bg-card rounded-2xl p-8 shadow-elevated">
                 <h2 className="font-serif text-2xl font-bold text-foreground mb-8">
-                  Quote Request Form
+                  Partnership Inquiry Form
                 </h2>
 
                 {/* Company Info */}
@@ -267,9 +267,9 @@ export default function Quote() {
                   />
                 </div>
 
-                <Button type="submit" variant="gold" size="xl" className="w-full">
-                  <Send className="w-5 h-5" />
-                  Submit Quote Request
+                <Button type="submit" className="w-full bg-gold hover:bg-gold/90 text-foreground font-semibold h-12">
+                  <Send className="w-5 h-5 mr-2" />
+                  Submit Partnership Request
                 </Button>
               </form>
             </div>
@@ -280,4 +280,3 @@ export default function Quote() {
     </div>
   );
 }
-

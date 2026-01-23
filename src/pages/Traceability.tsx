@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -53,14 +53,14 @@ export default function Traceability() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 border border-gold/30 mb-6">
                 <Scan className="w-4 h-4 text-gold" />
-                <span className="text-gold text-sm font-medium">100% Traceable</span>
+                <span className="text-gold text-sm font-medium">Enclosed Circuit Traceability</span>
               </div>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-primary-foreground mt-4 mb-6">
-                Farm-to-Facility Traceability
+                Farm to Table Transparency
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                Every shipment comes with complete documentation from harvest to delivery. 
-                Know exactly where your produce comes from and how it was handled.
+                Our supply circuit ensures every product is traceable from the exact farm 
+                through collection centers and central stores to your table. Complete visibility at every step.
               </p>
             </div>
           </div>
@@ -104,7 +104,7 @@ export default function Traceability() {
           </div>
         </section>
 
-        {/* Farm Regions - CENTERED */}
+        {/* Farm Regions */}
         <section className="py-16 bg-secondary">
           <div className="container mx-auto px-4">
             <div className="text-center max-w-3xl mx-auto mb-12">
@@ -112,14 +112,14 @@ export default function Traceability() {
                 Our Partner Farm Regions
               </h2>
               <p className="text-muted-foreground text-lg">
-                We work with over 25000 certified farms across Kenya's most productive agricultural regions.
+                We work with 25000+ certified farms in Kenya's most productive agricultural regions.
               </p>
             </div>
 
-            {/* ONLY CHANGED THIS LINE: Added justify-center and max-w-4xl mx-auto */}
-            <div className="grid md:grid-cols-2 gap-6 justify-center max-w-4xl mx-auto">
+            {/* Changed to flex for centering */}
+            <div className="flex flex-wrap justify-center gap-6 max-w-2xl mx-auto">
               {regions.map((region, index) => (
-                <div key={index} className="bg-card rounded-2xl p-6 shadow-card hover:shadow-elevated transition-all duration-300">
+                <div key={index} className="bg-card rounded-2xl p-6 shadow-card hover:shadow-elevated transition-all duration-300 w-full md:w-[calc(50%-12px)] min-w-[300px]">
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-10 h-10 rounded-lg bg-gold/20 flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5 text-gold" />

@@ -5,23 +5,23 @@ import { ArrowRight, Shield, TrendingUp, Lock, Calendar } from "lucide-react";
 const benefits = [
   {
     icon: Lock,
-    title: "Price Lock",
-    description: "Shield against market volatility with locked-in pricing",
+    title: "Supply Security",
+    description: "Guaranteed access to premium produce through our enclosed circuit",
   },
   {
     icon: Calendar,
-    title: "Priority Supply",
-    description: "First access to harvests during peak demand seasons",
+    title: "Consistent Quality",
+    description: "Strict controls at every transfer point ensure reliability",
   },
   {
     icon: TrendingUp,
-    title: "Volume Discounts",
-    description: "Significant savings on committed bulk volumes",
+    title: "Fair Pricing",
+    description: "Transparent pricing that benefits both producers and buyers",
   },
   {
     icon: Shield,
-    title: "Supply Security",
-    description: "Guaranteed quantities even during shortages",
+    title: "Ethical Sourcing",
+    description: "Every product comes from verified, sustainable sources",
   },
 ];
 
@@ -38,17 +38,17 @@ export default function ProgramCTA() {
           <div>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 border border-gold/30 mb-6">
               <Shield className="w-4 h-4 text-gold" />
-              <span className="text-gold text-sm font-medium">Long-Term Partnership</span>
+              <span className="text-gold text-sm font-medium">Enclosed Supply Circuit</span>
             </div>
 
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-cream leading-tight mb-6">
-              Secure Your Supply for{" "}
-              <span className="text-gradient-gold">36 Months</span>
+              Join the{" "}
+              <span className="text-gradient-gold">Fortis Circuit</span>
             </h2>
 
             <p className="text-cream/80 text-lg leading-relaxed mb-8">
-              Join Kenya's most forward-thinking buyers with our exclusive 36-Month Bulk Produce Program. 
-              Lock in competitive rates, guarantee your volumes, and eliminate supply chain uncertainty.
+              Become part of Kenya's most organized food supply network. Our vertically integrated loop 
+              guarantees supply consistency, premium quality, and sustainable partnerships for all stakeholders.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -56,6 +56,11 @@ export default function ProgramCTA() {
                 <Button variant="hero" size="xl">
                   Learn More
                   <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
+              <Link to="/quote">
+                <Button variant="heroOutline" size="xl">
+                  Partner With Us
                 </Button>
               </Link>
             </div>

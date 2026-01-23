@@ -1,4 +1,4 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -15,8 +15,8 @@ const products = [
     description: "Premium export-quality Hass avocados sourced from the fertile highlands of Murang'a County. Known for their rich, creamy texture and exceptional oil content, our avocados are perfect for food processing, export, and wholesale distribution.",
     moq: "1,000 kg",
     priceRange: "Contact for bulk pricing",
-    seasons: "Year-round supply",
-    certifications: ["KEPHIS", "Rainforest Alliance"],
+    seasons: "March - September (Peak)",
+    certifications: ["GlobalG.A.P", "KEPHIS", "Rainforest Alliance"],
     grades: ["Grade 1 Export", "Grade 2 Local Premium", "Processing Grade"],
     packaging: ["4kg cartons", "Bulk bins", "Custom packaging available"],
   },
@@ -28,7 +28,7 @@ const products = [
     moq: "1,000 kg",
     priceRange: "Contact for bulk pricing",
     seasons: "Year-round supply",
-    certifications: ["KEPHIS"],
+    certifications: ["GlobalG.A.P", "Organic Certified", "KEPHIS"],
     grades: ["Extra Fine", "Fine", "Bobby", "Processing Grade"],
     packaging: ["6kg cartons", "Bulk bags", "IQF ready"],
   },
@@ -37,10 +37,10 @@ const products = [
     name: "Fresh Tomatoes",
     image: tomatoesImage,
     description: "Vine-ripened tomatoes from our network of greenhouses and open-field farms across Central Kenya. Consistent quality year-round, perfect for paste production, fresh market supply, and food service.",
-    moq: "1000 kg",
+    moq: "1,000 kg",
     priceRange: "Contact for bulk pricing",
     seasons: "Year-round supply",
-    certifications: ["KEPHIS",],
+    certifications: ["KEPHIS", "KS EAS 38"],
     grades: ["Premium Fresh", "Standard", "Processing Grade"],
     packaging: ["20kg crates", "Bulk bins", "Sorted by size"],
   },
@@ -57,11 +57,11 @@ export default function Products() {
             <div className="max-w-3xl">
               <span className="text-gold font-semibold text-sm uppercase tracking-wider">Our Products</span>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-primary-foreground mt-4 mb-6">
-                Premium Kenyan Produce
+                World-class Produce
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                Carefully sourced from certified farms across Kenya's most fertile regions. 
-                Every product meets international quality standards and comes with full traceability.
+                Every product in our food supply-chain is fully traceable from farm to table. 
+                Strict quality control at each transfer point ensures consistent excellence.
               </p>
             </div>
           </div>

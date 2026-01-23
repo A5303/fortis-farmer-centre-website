@@ -1,16 +1,16 @@
-import { Toaster } from "@/components/ui/toaster";
+﻿import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import Products from "./pages/Products.tsx";
-import Program from "./pages/Program.tsx";
-import Traceability from "./pages/Traceability.tsx";
-import Quality from "./pages/Quality.tsx";
-import Quote from "./pages/Quote.tsx";
-import Contact from "./pages/Contact.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import Products from "./pages/Products";
+import Program from "./pages/Program";
+import Traceability from "./pages/Traceability";
+import Quality from "./pages/Quality";
+import Quote from "./pages/Quote";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 

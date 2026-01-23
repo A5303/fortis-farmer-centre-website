@@ -1,9 +1,8 @@
 ﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import Stats from "@/components/home/Stats";
 import { useState } from "react";
-import { useToast } from "@/hooks/use-toast"
+import { useToast } from "@/hooks/use-toast";
 import { MapPin, Phone, Mail, Clock, MessageCircle, Send } from "lucide-react";
 
 export default function Contact() {
@@ -17,8 +16,8 @@ export default function Contact() {
   });
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = "254722221133";
-    const message = encodeURIComponent("Hello, I'm interested in bulk produce from Direct Farm Supply. Please provide more information.");
+    const phoneNumber = "254704575210";
+    const message = encodeURIComponent("Hello, I'm interested in joining Fortis Farmer Centre's enclosed supply circuit.");
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
 
@@ -57,11 +56,11 @@ export default function Contact() {
             <div className="max-w-3xl">
               <span className="text-gold font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-primary-foreground mt-4 mb-6">
-                Contact Us
+                Contact Fortis Farmer Centre
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                Have questions about our products or services? Our team is here to help. 
-                Reach out via WhatsApp for the fastest response.
+                Questions about our enclosed supply circuit? Whether you're a farmer, buyer, or supplier, 
+                our team is ready to help you join our organized and fair network.
               </p>
             </div>
           </div>
@@ -77,31 +76,16 @@ export default function Contact() {
                   How to Reach Us
                 </h2>
 
-                     <div className="flex items-start gap-4">
+                <div className="space-y-6 mb-10">
+
+                  <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center shrink-0">
                       <Phone className="w-6 h-6 text-gold" />
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Phone</h3>
-                      <p className="text-muted-foreground text-sm mb-2">For quick inquiries and urgent orders</p>
                       <p className="text-muted-foreground text-sm">+254 722 221 133</p>
-                      <p className="text-muted-foreground text-sm">+254 704 575 210</p>
-                      </div>
-                    </div>
-                    <br>
-                    </br>
-                    <div className="space-y-6 mb-10">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center shrink-0">
-                      <MessageCircle className="w-6 h-6 text-gold" />
-                    </div>
-
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">WhatsApp </h3>
-                      <Button variant="whatsapp" size="sm" onClick={handleWhatsAppClick}>
-                        <MessageCircle className="w-4 h-4" />
-                        +254 722 221 133
-                      </Button>
+                      <p className="text-muted-foreground text-sm">+254 723 351 172</p>
                     </div>
                   </div>
 
@@ -111,10 +95,24 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                      <p className="text-muted-foreground text-sm">connect@fortisfarmers.co.ke</p>
+                      <p className="text-muted-foreground text-sm">connect@fortisfarmer.co.ke</p>
                     </div>
                   </div>
 
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-6 h-6 text-gold" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-foreground mb-1">WhatsApp</h3>
+                      <p className="text-muted-foreground text-sm mb-2">For quick inquiries and urgent orders</p>
+                      <Button variant="whatsapp" size="sm" onClick={handleWhatsAppClick}>
+                        <MessageCircle className="w-4 h-4" />
+                        +254 704 575 210
+                      </Button>
+                    </div>
+                  </div>
+                  
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center shrink-0">
                       <MapPin className="w-6 h-6 text-gold" />
@@ -123,8 +121,8 @@ export default function Contact() {
                       <h3 className="font-semibold text-foreground mb-1">Office</h3>
                       <p className="text-muted-foreground text-sm">
                         Murang’a, Kenya<br />
-                        Fortis Business Park, Maragwa<br />
-                         Off Kenol-Murang’a Road<br />
+                        Fortis Business Park, Maragwa; 
+                        Off Kenol-Murang’a Road<br />
                         (Farm visits by appointment)
                       </p>
                     </div>
@@ -204,10 +202,10 @@ export default function Contact() {
                       className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                     >
                       <option value="">Select a topic</option>
-                      <option value="quote">Request a Quote</option>
-                      <option value="products">Product Inquiry</option>
-                      <option value="program">36-Month Program</option>
-                      <option value="farm-visit">Farm Visit Request</option>
+                      <option value="buyer">Become a Buyer</option>
+                      <option value="farmer">Join as a Farmer</option>
+                      <option value="supplier">Supplier Partnership</option>
+                      <option value="visit">Circuit Tour Request</option>
                       <option value="other">Other</option>
                     </select>
                   </div>
@@ -240,4 +238,3 @@ export default function Contact() {
     </div>
   );
 }
-

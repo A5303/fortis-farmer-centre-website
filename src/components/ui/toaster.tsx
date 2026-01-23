@@ -1,4 +1,3 @@
-﻿// Simple toast component - no imports needed
-export function Toaster() {
-    return null; // Empty component for now
+﻿export function Toaster() {
+  return <div className="fixed bottom-4 right-4 z-50" />;
 }

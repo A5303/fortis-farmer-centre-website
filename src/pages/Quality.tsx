@@ -1,8 +1,8 @@
-import Header from "@/components/layout/Header";
+﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
-import { ArrowRight, Award, Shield, CheckCircle2, FileCheck, Leaf, FlaskConical } from "lucide-react";
+//import { Button } from "@/components/ui/button";
+//import { Link } from "react-router-dom";
+import { Award, Shield, CheckCircle2, FileCheck, Leaf, FlaskConical } from "lucide-react";
 
 const certifications = [
   {
@@ -49,19 +49,48 @@ export default function Quality() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 border border-gold/30 mb-6">
                 <Award className="w-4 h-4 text-gold" />
-                <span className="text-gold text-sm font-medium">Quality Assured</span>
+                <span className="text-gold text-sm font-medium">Disciplined Quality Control</span>
               </div>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-primary-foreground mt-4 mb-6">
-                Quality & Certifications
+                Quality at Every Transfer Point
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                We maintain the highest standards of quality at every stage. Our certifications 
-                and processes ensure you receive produce that meets international standards.
+                The system maintains strict quality control at farms, collection centers, 
+                central stores, and delivery.
               </p>
             </div>
           </div>
         </section>
 
+        {/* Certifications */}
+        <section className="py-16 bg-background">
+          <div className="container mx-auto px-4">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+              <h2 className="font-serif text-3xl font-bold text-foreground mb-4">
+                Our Certifications
+              </h2>
+              <p className="text-muted-foreground text-lg">
+                We work exclusively with certified farms and maintain rigorous quality standards.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {certifications.map((cert, index) => (
+                <div key={index} className="bg-card rounded-2xl p-6 shadow-card text-center">
+                  <div className="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center mx-auto mb-4">
+                    <cert.icon className="w-8 h-8 text-gold" />
+                  </div>
+                  <h3 className="font-serif text-xl font-semibold text-foreground mb-2">
+                    {cert.name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {cert.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Quality Processes */}
         <section className="py-16 bg-secondary">
@@ -111,25 +140,6 @@ export default function Quality() {
                 </ul>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-16 bg-background">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="font-serif text-3xl font-bold text-foreground mb-4">
-              Need Quality Documentation?
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-              We provide comprehensive quality documentation including certificates of analysis, 
-              phytosanitary certificates, and traceability reports with every shipment.
-            </p>
-            <Link to="/contact">
-              <Button variant="gold" size="lg">
-                Contact Quality Team
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
           </div>
         </section>
       </main>
