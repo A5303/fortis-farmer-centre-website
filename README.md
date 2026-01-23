@@ -25,5 +25,3 @@ This project is built with:
 - Tailwind CSS
 
 ## How can I deploy this project?
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
