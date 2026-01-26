@@ -25,7 +25,7 @@ import carrotsImage from "@/assets/carrots.jpg";
 import goatMeatImage from "@/assets/goatmeat.jpg";
 import chickenImage from "@/assets/chicken.jpg";
 import eggsImage from "@/assets/eggs.jpg";
-import porkImage from "@/assets/pigs.jpg";
+//import porkImage from "@/assets/pigs.jpg";
 import rabbitMeatImage from "@/assets/rabbitmeat.jpg";
 import goatMilkImage from "@/assets/goatmilk.jpg";
 import riceImage from "@/assets/mwearice.jpg";
@@ -153,12 +153,6 @@ const allProducts = [
     name: "Eggs",
     image: eggsImage,
     description: "Fresh chicken eggs from free-range farms.",
-  },
-  {
-    id: "pork",
-    name: "Pigs",
-    image: porkImage,
-    description: "Quality pork from well-managed pig farms.",
   },
   {
     id: "rabbit-meat",
