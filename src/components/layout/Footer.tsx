@@ -101,8 +101,9 @@ export default function Footer() {
         
         {/* Links centered below */}
         <div className="flex justify-center items-center gap-6 text-sm text-primary-foreground/60">
-          <Link to="/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link>
-          <Link to="/terms" className="hover:text-gold transition-colors">Terms of Service</Link>
+          <Link to="/privacy-policy" className="hover:text-gold transition-colors">Privacy Policy</Link>
+          <Link to="/terms-of-service" className="hover:text-gold transition-colors">Terms of Service</Link>
+
         </div>
         </div>
       </div>

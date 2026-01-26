@@ -1,7 +1,13 @@
 ﻿import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, MessageCircle } from "lucide-react";
+import { Menu, X, MessageCircle, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -9,6 +15,15 @@ const navigation = [
   { name: "Supply Circuit", href: "/program" },
   { name: "Traceability", href: "/traceability" },
   { name: "Quality", href: "/quality" },
+  { 
+    name: "Ecosystem", 
+    href: "/ecosystem",
+    dropdown: [
+      { name: "Farmers", href: "/ecosystem#farmers" },
+      { name: "Consumers", href: "/ecosystem#consumers" },
+      { name: "Support System", href: "/ecosystem#service-providers" },
+    ]
+  },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -17,9 +32,37 @@ export default function Header() {
   const location = useLocation();
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = "254704575210";
-    const message = encodeURIComponent("Hello, I'm interested in Fortis Farmer Centre's food supply system.");
+    const phoneNumber = "254704123456";
+    const message = encodeURIComponent("Hello, I'm interested in Fortis Farmer Centre's enclosed supply circuit.");
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+  };
+
+  const isActive = (href: string) => {
+    if (href.includes('#')) {
+      return location.pathname === href.split('#')[0];
+    }
+    return location.pathname === href;
+  };
+
+  // Function to handle smooth scroll to sections
+  const handleEcosystemSectionClick = (href: string) => {
+    setMobileMenuOpen(false);
+    
+    if (href.includes('/ecosystem#')) {
+      const sectionId = href.split('#')[1];
+      const ecosystemPage = window.location.pathname;
+      
+      if (ecosystemPage === '/ecosystem') {
+        // Already on ecosystem page, scroll to section
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else {
+        // Navigate to ecosystem page first
+        window.location.href = href;
+      }
+    }
   };
 
   return (
@@ -39,17 +82,52 @@ export default function Header() {
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-1">
           {navigation.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                location.pathname === item.href
-                  ? "bg-secondary text-primary"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-              }`}
-            >
-              {item.name}
-            </Link>
+            item.dropdown ? (
+              <DropdownMenu key={item.name}>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors inline-flex items-center gap-1 ${
+                      isActive(item.href)
+                        ? "bg-secondary text-primary"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    }`}
+                  >
+                    {item.name}
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-48 bg-card border border-border shadow-lg">
+                  <DropdownMenuItem asChild>
+                  </DropdownMenuItem>
+                  {item.dropdown.map((subItem) => (
+                    <DropdownMenuItem key={subItem.name} asChild>
+                      <Link 
+                        to={subItem.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleEcosystemSectionClick(subItem.href);
+                        }}
+                        className="w-full cursor-pointer"
+                      >
+                        {subItem.name}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link
+                key={item.name}
+                to={item.href}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive(item.href)
+                    ? "bg-secondary text-primary"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                }`}
+              >
+                {item.name}
+              </Link>
+            )
           ))}
         </div>
 
@@ -61,7 +139,7 @@ export default function Header() {
           </Button>
           <Link to="/quote">
             <Button variant="gold" size="sm">
-            Partner With Us
+              Partner With Us
             </Button>
           </Link>
         </div>
@@ -80,18 +158,50 @@ export default function Header() {
         <div className="lg:hidden bg-card border-b border-border">
           <div className="container mx-auto px-4 py-4 space-y-2">
             {navigation.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                  location.pathname === item.href
-                    ? "bg-secondary text-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                }`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.name}
-              </Link>
+              item.dropdown ? (
+                <div key={item.name} className="space-y-1">
+                  <Link
+                    to={item.href}
+                    className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                      isActive(item.href)
+                        ? "bg-secondary text-primary"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                  <div className="pl-4 space-y-1">
+                    {item.dropdown.map((subItem) => (
+                      <Link
+                        key={subItem.name}
+                        to={subItem.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleEcosystemSectionClick(subItem.href);
+                          setMobileMenuOpen(false);
+                        }}
+                        className="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                      >
+                        {subItem.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    isActive(item.href)
+                      ? "bg-secondary text-primary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                  }`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              )
             ))}
             <div className="pt-4 flex flex-col gap-2">
               <Button variant="whatsapp" onClick={handleWhatsAppClick}>
@@ -99,8 +209,8 @@ export default function Header() {
                 WhatsApp Us
               </Button>
               <Link to="/quote">
-                <Button variant="gold" className="w-full">
-                Partner With Us
+                <Button variant="gold" className="w-full" onClick={() => setMobileMenuOpen(false)}>
+                  Partner With Us
                 </Button>
               </Link>
             </div>

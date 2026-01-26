@@ -207,6 +207,13 @@ export default function Products() {
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
                 Every product in our food supply-chain is fully traceable from farm to table. Strict quality control at each transfer point ensures consistent excellence.
+                ASK FORTIS
+                  For any crop, fruit, herbs or livestock that can do well in Murang'a or Kirinyaga, take away your stresses and enjoy peace of mind for 36 months:
+                  - Fortis is ready to grow any crop for 36 months
+                  - Fortis is ready to grow any fruit for 36 months 
+                  - Fortis is ready to do livestock (Dairy, goat, duck, poultry etc) for 36 months 
+                  
+                  Just do it with Fortis and enjoy top quality and top prices all through.
               </p>
             </div>
           </div>
