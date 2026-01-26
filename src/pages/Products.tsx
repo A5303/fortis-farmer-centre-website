@@ -31,7 +31,12 @@ import goatMilkImage from "@/assets/goatmilk.jpg";
 import riceImage from "@/assets/mwearice.jpg";
 import dryBeansImage from "@/assets/drybeans.jpg";
 import greenGramsImage from "@/assets/greengrams.jpg";
-
+import dairyImage from "@/assets/dairy.jpg"; 
+import ducksImage from "@/assets/ducks.jpg"; 
+import exoticHerbsImage from "@/assets/exoticherbs.jpg"; 
+import sorghumImage from "@/assets/sorghum.jpg"; 
+import turkeysImage from "@/assets/turkeys.jpg";
+import sesameImage from "@/assets/sesame.jpg";
 // All products in a single array
 const allProducts = [
   {
@@ -149,6 +154,18 @@ const allProducts = [
     description: "21-45 day old broilers raised on natural feed.",
   },
   {
+    id: "ducks",
+    name: "Ducks",
+    image: ducksImage,
+    description: "Fresh duck meat and eggs from free-range farms.",
+  },
+   {
+    id: "turkeys",
+    name: "Turkeys",
+    image: turkeysImage,
+    description: "Fresh turkey meat for holidays and special occasions.",
+  },
+  {
     id: "eggs",
     name: "Eggs",
     image: eggsImage,
@@ -165,6 +182,12 @@ const allProducts = [
     name: "Goats",
     image: goatMilkImage,
     description: "Fresh goat milk, easier to digest and rich in nutrients.",
+  },
+  {
+    id: "dairy",
+    name: "Dairy Products",
+    image: dairyImage,
+    description: "Fresh milk, yogurt, and cheese from grass-fed cows.",
   },
   {
     id: "rice",
@@ -184,6 +207,24 @@ const allProducts = [
     image: greenGramsImage,
     description: "Dried green grams perfect for cooking.",
   },
+  {
+    id: "exotic-herbs",
+    name: "Exotic Herbs",
+    image: exoticHerbsImage,
+    description: "Premium herbs like rosemary, thyme, basil, and mint.",
+  },
+  {
+    id: "sorghum",
+    name: "Sorghum",
+    image: sorghumImage,
+    description: "Nutritious sorghum grain for flour and animal feed.",
+  },
+  {
+    id: "sesame",  
+    name: "Sesame",
+    image: sesameImage,
+    description: "High-quality sesame seeds for oil and culinary uses.",
+  },
 ];
 
 export default function Products() {
@@ -200,15 +241,26 @@ export default function Products() {
                 World-class Produce
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                Every product in our food supply-chain is fully traceable from farm to table. Strict quality control at each transfer point ensures consistent excellence.
-                ASK FORTIS
-                  For any crop, fruit, herbs or livestock that can do well in Murang'a or Kirinyaga, take away your stresses and enjoy peace of mind for 36 months:
-                  - Fortis is ready to grow any crop for 36 months
-                  - Fortis is ready to grow any fruit for 36 months 
-                  - Fortis is ready to do livestock (Dairy, goat, duck, poultry etc) for 36 months 
-                  
-                  Just do it with Fortis and enjoy top quality and top prices all through.
+                Every product in our food supply-chain is fully traceable from farm to table. 
+                Strict quality control at each transfer point ensures consistent excellence.
               </p>
+
+              <p className="text-primary-foreground/80 text-lg leading-relaxed mt-4">
+                ASK FORTIS
+              </p>
+
+              <p className="text-primary-foreground/80 text-lg leading-relaxed mt-2">
+                For any crop, fruit, herbs or livestock that can do well in Murang'a or Kirinyaga, 
+                take away your stresses and enjoy peace of mind for 36 months:
+              </p>
+                <ul className="text-primary-foreground/80 text-lg leading-relaxed mt-4 space-y-2 ml-6 list-disc">
+                  <li>Fortis is ready to grow any crop for 36 months</li>
+                  <li>Fortis is ready to do livestock (Dairy, goat, duck, poultry etc) for 36 months</li>
+                </ul>
+
+                <p className="text-primary-foreground/80 text-lg leading-relaxed mt-4">
+                  Just do it with Fortis and enjoy top quality and top prices all through.
+                </p>
             </div>
           </div>
         </section>
