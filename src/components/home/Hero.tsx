@@ -130,7 +130,7 @@ export default function Hero() {
                   style={{ transitionDelay: '600ms' }}
                 >
                   <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
-                    Our zero-deviation and end-to-end approach guarantees natural and safe food without shortcuts by so doing we elevate food 
+                    Our zero-deviation and end-to-end approach guarantees natural and safe food without shortcuts by so doing, elevate food 
                     safety to zero post harvest-chemical residues.
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export default function Hero() {
                   style={{ transitionDelay: '800ms' }}
                 >
                   <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
-                    Name the crop, fruit, herb, or livestock that can grow in the middle ecological zone (Kirinyaga & Murang'a) and 1000+ 
+                    Name the crop, fruit, herb, or livestock that can grow in the middle ecological zone (Kirinyaga & Murang'a) and 25,000+ 
                     partnered farmers will cultivate it for you so that you can enjoy 36 months of uninterrupted supply sufficiency and 
                     consistent quality.
                   </p>

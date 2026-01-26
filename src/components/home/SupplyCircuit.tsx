@@ -49,7 +49,7 @@ const certifiedSuppliers = [
   { 
     id: "cs1", 
     label: "Agricultural Experts", 
-    role: "Teach farmers optimal planting techniques", 
+    role: "In-house agricultural expertise to walk the journey with farmers for 36 months", 
     icon: BookOpen, 
     angle: 297 
   },
@@ -197,7 +197,7 @@ export default function SupplyCircuit() {
             <div className="mt-12">
               <div className="flex items-center gap-2 px-4 py-2 bg-accent/10 rounded-full border border-accent/30 mb-6">
                 <BadgeCheck className="w-4 h-4 text-accent" />
-                <span className="text-accent text-sm font-medium">Certified Quality Suppliers</span>
+                <span className="text-accent text-sm font-medium">Certified Appointed suppliers</span>
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -428,7 +428,7 @@ export default function SupplyCircuit() {
               <div className="absolute -top-8 left-1/2 -translate-x-1/2">
                 <div className="flex items-center gap-2 px-4 py-2 bg-accent/10 rounded-full border border-accent/30">
                   <BadgeCheck className="w-4 h-4 text-accent" />
-                  <span className="text-accent text-sm font-medium">Certified Quality Suppliers</span>
+                  <span className="text-accent text-sm font-medium">Certified Appointed suppliers</span>
                 </div>
               </div>
             </div>
@@ -443,7 +443,7 @@ export default function SupplyCircuit() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full bg-green-500 mt-1.5 flex-shrink-0"></div>
-                <span className="text-sm text-muted-foreground">Multiple crop collection centers</span>
+                <span className="text-sm text-muted-foreground">Multiple-produce collection centers</span>
               </li>
               <li className="flex items-start gap-3">
                 <div className="w-2 h-2 rounded-full bg-green-500 mt-1.5 flex-shrink-0"></div>
@@ -465,8 +465,36 @@ export default function SupplyCircuit() {
                   <Store className="w-4 h-4 text-green-600" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">10,000 Fortis FarmFresh Shops in Partnerships/Job Creation</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">→ Local Consumers</p>
+                  <div className="max-h-48 overflow-y-auto p-4 border border-gray-200 rounded-lg bg-gray-50 text-sm">
+                  <h4 className="font-semibold text-gray-900 mb-3">Fortis Farmfresh Centres (FFCs)</h4>
+                  <div className="text-gray-700 space-y-3 pr-2">
+                    <p>
+                      To organize the local food supply system, Fortis Farmfresh Centres (FFCs) are being established. 
+                      FFCs serve as a strategy to recruit youth into the Fortis food supply network.
+                    </p>
+                    <p>
+                      Youth from cities and towns are onboarded through training and supported in setting up FFCs. 
+                      Fortis provides branding, while operators secure and manage the retail space. 
+                      A typical FFC generates approximately <strong>Kshs 5,000 in daily sales</strong>.
+                    </p>
+                    <p>
+                      Fortis coordinates direct shipments of assorted fresh produce to each FFC, 
+                      eliminating the need for operators to source stock from open-air markets.
+                    </p>
+                    <p>
+                      This model ensures <strong>high quality, reliable supply, and a diverse selection</strong> 
+                      of crops and fruits for local consumers.
+                    </p>
+                    <p>
+                      Each FFC is strategically located within clusters of four‑storey apartments and 
+                      middle‑income estates, placing fresh food at the heart of the community.
+                    </p>
+                    <p>
+                      Fortis aims to engage <strong>10,000 youth</strong> in addressing the nourishment 
+                      and nutritional needs of productive urban communities.
+                    </p>
+                  </div>
+                </div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
