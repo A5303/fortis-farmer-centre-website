@@ -131,7 +131,7 @@ export default function Hero() {
                 >
                   <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
                     Our zero-deviation and end-to-end approach guarantees natural and safe food without shortcuts by so doing we elevate food 
-                    safety to the highest regional standards.
+                    safety to zero post harvest-chemical residues.
                   </p>
                 </div>
                 
