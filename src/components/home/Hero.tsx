@@ -34,23 +34,24 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Farm Image Background */}
+      {/* Farm Image Background - LIGHTER OVERLAY */}
       <div className="absolute inset-0 z-0">
         {/* Farm background image */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ 
-            backgroundImage: 'url(${heroFarmImage})', // or 'url(/hero-farm.jpg)' depending on your folder structure
-            backgroundAttachment: 'fixed' // Optional: creates parallax effect
+            backgroundImage: `url(${heroFarmImage})`,
+            // Optional: Add brightness if image is dark
+            filter: 'brightness(1.05) contrast(1.1)'
           }}
         />
         
-        {/* Dark overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-br from-forest-dark/90 via-forest-dark/80 to-forest-dark/70" />
+        {/* LIGHTER Dark overlay for better text readability */}
+        <div className="absolute inset-0 bg-gradient-to-br from-forest-dark/70 via-forest-dark/60 to-forest-dark/50" />
         
-        {/* Subtle animated gradient overlay */}
+        {/* Very subtle animated gradient overlay */}
         <div 
-          className={`absolute inset-0 bg-gradient-to-r from-forest-dark/60 via-forest-dark/50 to-forest-dark/30 transition-opacity duration-2000 ${
+          className={`absolute inset-0 bg-gradient-to-r from-forest-dark/40 via-forest-dark/30 to-forest-dark/20 transition-opacity duration-2000 ${
             isVisible ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -60,7 +61,7 @@ export default function Hero() {
           {floatingIcons.map((item, i) => (
             <div 
               key={i}
-              className={`absolute opacity-20 animate-float ${item.size}`}
+              className={`absolute opacity-25 ${item.size}`}
               style={{
                 top: `${15 + Math.random() * 70}%`,
                 left: `${5 + Math.random() * 90}%`,
@@ -76,10 +77,10 @@ export default function Hero() {
 
       {/* Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-3xl">
-          {/* Badge */}
+        <div className="max-w-4xl">
+          {/* Badge - with darker background for contrast */}
           <div 
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-gold/30 mb-8 transition-all duration-700 ${
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-dark/70 backdrop-blur-sm border border-gold/40 mb-8 transition-all duration-700 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
             }`}
             style={{ transitionDelay: '100ms' }}
@@ -92,7 +93,7 @@ export default function Hero() {
 
           {/* Headline */}
           <h1 
-            className={`font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 transition-all duration-1000 ${
+            className={`font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-8 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
             style={{ transitionDelay: '300ms' }}
@@ -104,40 +105,88 @@ export default function Hero() {
             & Disciplined
           </h1>
 
-          {/* Subheadline */}
-          <div className="text-white/90 leading-relaxed mb-8 max-w-2xl">
-            <p 
-              className={`text-lg md:text-xl mb-6 transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: '500ms' }}
-            >
-              Fortis delivers world-class food through meticulously planned systems driven by passion for excellence. 
-              We integrate global farming best practices across thousands of small-scale farmers in 36-month contract 
-              partnerships, ensuring premium quality and consistent supply.
-            </p>
-            
-            <p 
-              className={`text-lg md:text-xl mb-6 transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: '600ms' }}
-            >
-              Our zero-deviation, end-to-end approach guarantees natural, safe food without shortcuts elevating food 
-              safety to the highest regional standards. Your search for reliable organic food ends here, with a brand 
-              committed to surpassing expectations locally, regionally, and globally.
-            </p>
-            
-            <p 
-              className={`text-lg md:text-xl transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: '700ms' }}
-            >
-              Name the crop, fruit, herb, or livestock thousands of partnered farmers will cultivate it for you 
-              through our structured 36-month production arrangements. Complete traceability, ethical partnerships, 
-              and seamless supply circuits define the Fortis experience.
-            </p>
+          {/* Subheadline - TWO COLUMN LAYOUT */}
+          <div className="text-white/95 mb-10 max-w-full">
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+              {/* Left Column */}
+              <div className="space-y-4">
+                <div 
+                  className={`transition-all duration-700 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: '500ms' }}
+                >
+                  <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
+                    Fortis delivers world-class food through meticulously planned systems driven by passion for excellence. 
+                    We integrate global best farming practices across thousands of farmers in 36-month farming contract 
+                    partnerships, ensuring quality consistency and supply reliability.
+                  </p>
+                </div>
+                
+                <div 
+                  className={`transition-all duration-700 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: '600ms' }}
+                >
+                  <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
+                    Our zero-deviation and end-to-end approach guarantees natural and safe food without shortcuts by so doing we elevate food 
+                    safety to the highest regional standards.
+                  </p>
+                </div>
+                
+                <div 
+                  className={`transition-all duration-700 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: '700ms' }}
+                >
+                  <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
+                    Your search for reliable safe food ends here, with a brand committed to surpassing quality expectations locally, regionally, and globally.
+                  </p>
+                </div>
+              </div>
+              
+              {/* Right Column */}
+              <div className="space-y-4">
+                <div 
+                  className={`transition-all duration-700 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: '800ms' }}
+                >
+                  <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
+                    Name the crop, fruit, herb, or livestock that can grow in the middle ecological zone (Kirinyaga & Murang'a) and 1000+ 
+                    partnered farmers will cultivate it for you so that you can enjoy 36 months of uninterrupted supply sufficiency and 
+                    consistent quality.
+                  </p>
+                </div>
+                
+                <div 
+                  className={`transition-all duration-700 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: '900ms' }}
+                >
+                  <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
+                    Fortis Farmers Centre partners with credible & trustworthy suppliers of inputs, seedlings, fertilizers, day-old chicks, 
+                    equipment, etc., who provide direct supplies for 36 months, guaranteeing supply sufficiency and quality consistency.
+                  </p>
+                </div>
+                
+                <div 
+                  className={`transition-all duration-700 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: '1000ms' }}
+                >
+                  <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
+                    Farming at Fortis Farmers Centre begins with the customer in mind. We also work closely with low-cost financial 
+                    solution providers to deliver 36-month supply sufficiency without hiccups.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* CTA Buttons */}
@@ -145,7 +194,7 @@ export default function Hero() {
             className={`flex flex-col sm:flex-row gap-4 mb-12 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
-            style={{ transitionDelay: '800ms' }}
+            style={{ transitionDelay: '1100ms' }}
           >
             <Link 
               to="/quote" 
@@ -159,7 +208,7 @@ export default function Hero() {
             
             <Link 
               to="/program" 
-              className="group inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-bold text-lg transition-all duration-300 hover:scale-[1.02] hover:bg-white/20 hover:border-gold hover:text-gold hover:shadow-lg hover:shadow-gold/20"
+              className="group inline-flex items-center justify-center px-8 py-4 rounded-full bg-forest-dark/70 backdrop-blur-sm border-2 border-gold/40 text-white font-bold text-lg transition-all duration-300 hover:scale-[1.02] hover:bg-forest-dark/90 hover:border-gold hover:text-gold hover:shadow-lg hover:shadow-gold/20"
             >
               Explore Our System
               <ArrowRight className="w-5 h-5 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
@@ -171,10 +220,10 @@ export default function Hero() {
             {trustIndicators.map((item, index) => (
               <div 
                 key={index} 
-                className={`flex items-center gap-2 text-white/90 transition-all duration-700 ${
+                className={`flex items-center gap-2 text-white transition-all duration-700 ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                 }`}
-                style={{ transitionDelay: `${item.delay}ms` }}
+                style={{ transitionDelay: `${item.delay + 1000}ms` }}
               >
                 <div className="relative">
                   <item.icon className="w-5 h-5 text-gold" />
