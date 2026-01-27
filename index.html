@@ -8,5 +8,13 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+          <script>
+        // Handle SPA routing on page load
+        if (window.location.pathname !== '/' && !window.location.hash) {
+          // If we're on a React route but no hash, redirect to hash version
+          const path = window.location.pathname + window.location.search;
+          window.location.replace('/#' + path);
+        }
+      </script>
   </body>
 </html>
