@@ -12,7 +12,7 @@ import Quality from "./pages/Quality";
 import Quote from "./pages/Quote";
 import Contact from "./pages/Contact";
 import Ecosystem from "./pages/Ecosystem";
-import NotFound from "./pages/NotFound";
+//import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 
@@ -34,7 +34,6 @@ const App = () => (
           <Route path="/quote" element={<Quote />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/ecosystem" element={<Ecosystem />} />
-          <Route path="*" element={<NotFound />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
         </Routes>
