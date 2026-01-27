@@ -20,8 +20,8 @@ const navigation = [
     href: "/#/ecosystem",
     dropdown: [
       { name: "Farmers", href: "/#/ecosystem#farmers" },
-      { name: "Consumers", href: "/ecosystem#consumers" },
-      { name: "Support System", href: "/ecosystem#service-providers" },
+      { name: "Consumers", href: "/#/ecosystem#consumers" },
+      { name: "Support System", href: "/#/ecosystem#service-providers" },
     ]
   },
   { name: "Contact", href: "/contact" },
