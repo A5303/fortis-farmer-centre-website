@@ -48,11 +48,11 @@ export default function Header() {
   const handleEcosystemSectionClick = (href: string) => {
     setMobileMenuOpen(false);
     
-    if (href.includes('/ecosystem#')) {
+    if (href.includes('/#/ecosystem#')) {
       const sectionId = href.split('#')[1];
       const ecosystemPage = window.location.pathname;
       
-      if (ecosystemPage === '/ecosystem') {
+      if (ecosystemPage === '/#/ecosystem') {
         // Already on ecosystem page, scroll to section
         const element = document.getElementById(sectionId);
         if (element) {
