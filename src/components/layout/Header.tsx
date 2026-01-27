@@ -17,7 +17,7 @@ const navigation = [
   { name: "Quality", href: "/quality" },
   { 
     name: "Ecosystem", 
-    href: "/ecosystem",
+    href: "/#/ecosystem",
     dropdown: [
       { name: "Farmers", href: "/ecosystem#farmers" },
       { name: "Consumers", href: "/ecosystem#consumers" },
