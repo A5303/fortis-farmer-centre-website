@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useState, useEffect } from "react"; // ADD useEffect here
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, MessageCircle, ChevronDown } from "lucide-react";
@@ -16,14 +16,14 @@ const navigation = [
   { name: "Traceability", href: "/traceability" },
   { name: "Quality", href: "/quality" },
   { 
-  name: "Ecosystem", 
-  href: "/#/ecosystem",
-  dropdown: [
-    { name: "Farmers", href: "/#/ecosystem", sectionId: "farmers" },
-    { name: "Consumers", href: "/#/ecosystem", sectionId: "consumers" },
-    { name: "Support System", href: "/#/ecosystem", sectionId: "service-providers" },
-  ]
-},
+    name: "Ecosystem", 
+    href: "/#/ecosystem",
+    dropdown: [
+      { name: "Farmers", href: "/#/ecosystem", sectionId: "farmers" },
+      { name: "Consumers", href: "/#/ecosystem", sectionId: "consumers" },
+      { name: "Support System", href: "/#/ecosystem", sectionId: "service-providers" },
+    ]
+  },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -38,32 +38,50 @@ export default function Header() {
   };
 
   const isActive = (href: string) => {
-    if (href.includes('#')) {
-      return location.pathname === href.split('#')[0];
-    }
-    return location.pathname === href;
+    return location.hash === href || location.pathname + location.hash === href;
   };
 
   // Function to handle smooth scroll to sections
-  const handleEcosystemSectionClick = (href: string) => {
+  const handleEcosystemSectionClick = (href: string, sectionId?: string) => {
     setMobileMenuOpen(false);
     
-    if (href.includes('/#/ecosystem#')) {
-      const sectionId = href.split('#')[1];
-      const ecosystemPage = window.location.pathname;
-      
-      if (ecosystemPage === '/#/ecosystem') {
+    if (href === '/#/ecosystem') {
+      if (window.location.hash === '#/ecosystem' && sectionId) {
         // Already on ecosystem page, scroll to section
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
+        setTimeout(() => {
+          const element = document.getElementById(sectionId);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100);
       } else {
         // Navigate to ecosystem page first
-        window.location.href = href;
+        if (sectionId) {
+          // Store sectionId to scroll after page loads
+          sessionStorage.setItem('scrollToSection', sectionId);
+          window.location.href = '/#/ecosystem';
+        } else {
+          window.location.href = '/#/ecosystem';
+        }
       }
     }
   };
+
+  // Check for scroll after navigation
+  useEffect(() => {
+    if (location.hash === '#/ecosystem') {
+      const sectionId = sessionStorage.getItem('scrollToSection');
+      if (sectionId) {
+        setTimeout(() => {
+          const element = document.getElementById(sectionId);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            sessionStorage.removeItem('scrollToSection');
+          }
+        }, 500);
+      }
+    }
+  }, [location.hash]);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
@@ -97,15 +115,13 @@ export default function Header() {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-48 bg-card border border-border shadow-lg">
-                  <DropdownMenuItem asChild>
-                  </DropdownMenuItem>
                   {item.dropdown.map((subItem) => (
                     <DropdownMenuItem key={subItem.name} asChild>
                       <Link 
                         to={subItem.href}
                         onClick={(e) => {
                           e.preventDefault();
-                          handleEcosystemSectionClick(subItem.href);
+                          handleEcosystemSectionClick(subItem.href, subItem.sectionId);
                         }}
                         className="w-full cursor-pointer"
                       >
@@ -178,7 +194,7 @@ export default function Header() {
                         to={subItem.href}
                         onClick={(e) => {
                           e.preventDefault();
-                          handleEcosystemSectionClick(subItem.href);
+                          handleEcosystemSectionClick(subItem.href, subItem.sectionId);
                           setMobileMenuOpen(false);
                         }}
                         className="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
