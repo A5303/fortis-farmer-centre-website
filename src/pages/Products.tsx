@@ -27,7 +27,6 @@ import chickenImage from "@/assets/chicken.jpg";
 import eggsImage from "@/assets/eggs.jpg";
 //import porkImage from "@/assets/pigs.jpg";
 import rabbitMeatImage from "@/assets/rabbitmeat.jpg";
-import goatMilkImage from "@/assets/goatmilk.jpg";
 import riceImage from "@/assets/mwearice.jpg";
 import dryBeansImage from "@/assets/drybeans.jpg";
 import greenGramsImage from "@/assets/greengrams.jpg";
@@ -176,12 +175,6 @@ const allProducts = [
     name: "Rabbit Meat",
     image: rabbitMeatImage,
     description: "Lean, healthy rabbit meat, high protein alternative.",
-  },
-  {
-    id: "goat-milk",
-    name: "Goats",
-    image: goatMilkImage,
-    description: "Fresh goat milk, easier to digest and rich in nutrients.",
   },
   {
     id: "dairy",
