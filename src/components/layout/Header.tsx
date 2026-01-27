@@ -16,14 +16,14 @@ const navigation = [
   { name: "Traceability", href: "/traceability" },
   { name: "Quality", href: "/quality" },
   { 
-    name: "Ecosystem", 
-    href: "/#/ecosystem",
-    dropdown: [
-      { name: "Farmers", href: "/#/ecosystem#farmers" },
-      { name: "Consumers", href: "/#/ecosystem#consumers" },
-      { name: "Support System", href: "/#/ecosystem#service-providers" },
-    ]
-  },
+  name: "Ecosystem", 
+  href: "/#/ecosystem",
+  dropdown: [
+    { name: "Farmers", href: "/#/ecosystem", sectionId: "farmers" },
+    { name: "Consumers", href: "/#/ecosystem", sectionId: "consumers" },
+    { name: "Support System", href: "/#/ecosystem", sectionId: "service-providers" },
+  ]
+},
   { name: "Contact", href: "/contact" },
 ];
 
