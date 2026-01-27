@@ -32,13 +32,13 @@ const regions = [
     name: "Kirinyaga County",
     farms: 10000,
     products: ["French Beans", "Tomatoes", "Peppers", "Courgettes"],
-    certifications: ["GlobalG.A.P", "Organic"],
+    certifications: ["In Progress"],
   },
   {
     name: "Murang'a County",
     farms: 15000,
     products: ["Avocados", "Bananas", "Macadamia", "Mangoes"],
-    certifications: ["GlobalG.A.P", "Rainforest Alliance"],
+    certifications: ["In Progress"],
   },
 ];
 
@@ -53,14 +53,14 @@ export default function Traceability() {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/20 border border-gold/30 mb-6">
                 <Scan className="w-4 h-4 text-gold" />
-                <span className="text-gold text-sm font-medium">Enclosed Circuit Traceability</span>
+                <span className="text-gold text-sm font-medium">A Closed Circuit Traceability Model</span>
               </div>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-primary-foreground mt-4 mb-6">
                 Farm to Table Transparency
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
                 Our supply circuit ensures every product is traceable from the exact farm 
-                through collection centers and central stores to your table. Complete visibility at every step.
+                through,multi-produce collection centers and fortis central stores to your table. Complete visibility at every step.
               </p>
             </div>
           </div>

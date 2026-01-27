@@ -3,14 +3,14 @@ import Footer from "@/components/layout/Footer";
 //import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 //import { useState } from "react";
-import { Shield, Lock, Calendar, TrendingUp, AlertTriangle, TrendingDown, Trash2, HelpCircle, DollarSign, ShoppingCart } from "lucide-react";
+import { Shield, Lock, Calendar, TrendingUp, AlertTriangle, TrendingDown, Trash2, HelpCircle, DollarSign } from "lucide-react";
 
 // Traditional Chain Problems Component Data
 const chainSteps = [
   { label: "Farmers", color: "bg-amber-500" },
-  { label: "Big Markets", color: "bg-orange-500" },
+  { label: "Open-Air Markets", color: "bg-orange-500" },
   { label: "Middlemen", color: "bg-red-500" },
-  { label: "Green Grocers", color: "bg-rose-500" },
+  { label: "Retail Produce Market", color: "bg-rose-500" },
   { label: "Consumers", color: "bg-pink-500" },
 ];
 
@@ -27,8 +27,8 @@ const problems = [
   },
   {
     icon: Trash2,
-    title: "Massive Waste",
-    description: "Poor handling and long chains cause significant spoilage and food loss",
+    title: "Post-Harvest Losses",
+    description: "Harvest of premature crops, mechanical damage,Lack of proper storage and transport leads to significant food wastage",
   },
   {
     icon: HelpCircle,
@@ -41,9 +41,9 @@ const problems = [
     description: "Farmers receive a fraction of the final price due to profit-taking intermediaries",
   },
   {
-    icon: ShoppingCart,
-    title: "Higher Consumer Prices",
-    description: "End consumers pay premium prices despite farmers being underpaid",
+    icon: Shield,
+    title: "Safety",
+    description: "Traditional markets lack food safety standards, offers consumers untraceable, chemically-treated produce with zero accountability or fair compensation.",
   },
 ];
 
@@ -88,11 +88,11 @@ export default function Program() {
                 <span className="text-gold text-sm font-medium">Welcome To A World Class Food Supply Experience Made In Kenya.</span>
               </div>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-cream mt-4 mb-6">
-                The Fortis Food Supply System
+                The Fortis Food Supply Experience
               </h1>
               <p className="text-cream/80 text-lg leading-relaxed">
-                Join our vertically integrated food supply system connecting farms, collection centers, 
-                central stores, and end users. Organized, fair, and disciplined-at every transfer point.
+                Join our vertically integrated food supply system connecting farms, multi-produce collection centers, 
+               fortis central stores, and consumers. Organized, fair, and disciplined-at every transfer point.
               </p>
             </div>
           </div>
@@ -238,19 +238,35 @@ export default function Program() {
                       <ul className="space-y-2">
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
-                          <span>Farmers ? Big Markets ? Green Grocers ? Consumers</span>
+                          <span>Planting a crop without a Known buyer</span>
                         </li>
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
-                          <span>Multiple middlemen taking profit</span>
+                          <span>Planting a crop without a Known selling price</span>
                         </li>
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
-                          <span>No quality standards</span>
+                          <span>Farmers cannot predict their income</span>
                         </li>
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
-                          <span>Productivity at 30%</span>
+                          <span>Inadequate technical advise on inputs</span>
+                        </li>
+                        <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
+                          <span>Disorganized post-harvest activities driven by unscrupulous business men</span>
+                        </li>
+                        <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
+                          <span>Open-air markets is the pre-dominant destiny</span>
+                        </li>
+                        <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
+                          <span>Farmers getting paid is sometimes 50/50</span>
+                        </li>
+                        <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-destructive mt-1.5"></div>
+                          <span>Summing up to a 30% productivity</span>
                         </li>
                       </ul>
                     </div>
@@ -261,15 +277,31 @@ export default function Program() {
                       <ul className="space-y-2">
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
-                          <span>Enclosed farm-to-consumer loop</span>
+                          <span>Planting with a Known buyer</span>
                         </li>
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
-                          <span>Direct farmer-to-consumer pricing</span>
+                          <span>Planting with a known selling price</span>
                         </li>
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
-                          <span>Certified quality at every step</span>
+                          <span>Farmers can predict their income</span>
+                        </li>
+                         <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+                          <span>Certified appointed suppliers are involved in the joint production plan</span>
+                        </li>
+                         <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+                          <span>Multi-produce collection centres with utmost quality standards</span>
+                        </li>
+                         <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+                          <span>Export markets is the destiny!</span>
+                        </li>
+                         <li className="flex items-start gap-2 text-muted-foreground">
+                          <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+                          <span>Cash-on-delivery payment terms to farmers</span>
                         </li>
                         <li className="flex items-start gap-2 text-muted-foreground">
                           <div className="w-2 h-2 rounded-full bg-primary mt-1.5"></div>

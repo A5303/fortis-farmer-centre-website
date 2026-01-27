@@ -44,8 +44,7 @@ export default function ProductsPreview() {
               Premium Kenyan Produce
             </h2>
             <p className="text-muted-foreground text-lg">
-              Carefully sourced from certified farms across Kenya's most fertile regions. 
-              Every product meets international quality standards.
+              Any crop or livestock farming that can grow in the middle ecological zone (Kirinyaga & Murang'a) our farmers are ready to do it with utmost excellence.
             </p>
           </div>
           <Link to="/products">

@@ -2,30 +2,7 @@
 import Footer from "@/components/layout/Footer";
 //import { Button } from "@/components/ui/button";
 //import { Link } from "react-router-dom";
-import { Award, Shield, CheckCircle2, FileCheck, Leaf, FlaskConical } from "lucide-react";
-
-const certifications = [
-  {
-    name: "GlobalG.A.P",
-    description: "International standard for Good Agricultural Practices, ensuring safe and sustainable production.",
-    icon: Award,
-  },
-  {
-    name: "KEPHIS",
-    description: "Kenya Plant Health Inspectorate Service certification for phytosanitary compliance.",
-    icon: Shield,
-  },
-  {
-    name: "Rainforest Alliance",
-    description: "Certification for environmental sustainability and social responsibility in farming.",
-    icon: Leaf,
-  },
-  {
-    name: "KS EAS 38",
-    description: "East African Standard for fresh fruits and vegetables quality and safety.",
-    icon: FileCheck,
-  },
-];
+import { Award, CheckCircle2, FlaskConical } from "lucide-react";
 
 const qualityProcesses = [
   "Pre-harvest field inspections",
@@ -55,8 +32,8 @@ export default function Quality() {
                 Quality at Every Transfer Point
               </h1>
               <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                The system maintains strict quality control at farms, collection centers, 
-                central stores, and delivery.
+                The system maintains strict quality control at farms, multi-produce collection centers, 
+                fortis central stores, and delivery.
               </p>
             </div>
           </div>
@@ -72,22 +49,6 @@ export default function Quality() {
               <p className="text-muted-foreground text-lg">
                 We work exclusively with certified farms and maintain rigorous quality standards.
               </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {certifications.map((cert, index) => (
-                <div key={index} className="bg-card rounded-2xl p-6 shadow-card text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center mx-auto mb-4">
-                    <cert.icon className="w-8 h-8 text-gold" />
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-foreground mb-2">
-                    {cert.name}
-                  </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {cert.description}
-                  </p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -128,7 +89,7 @@ export default function Quality() {
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  All produce undergoes testing at KEPHIS-accredited laboratories for:
+                  All produce undergoes testing at accredited laboratories for:
                 </p>
                 <ul className="space-y-2">
                   {["Pesticide residue levels (MRL compliance)", "Microbiological safety", "Heavy metal contamination", "Moisture content (where applicable)"].map((item, idx) => (

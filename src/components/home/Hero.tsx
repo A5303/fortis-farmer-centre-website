@@ -78,7 +78,7 @@ export default function Hero() {
       {/* Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl">
-          {/* Badge - with darker background for contrast */}
+          {/* Badge - NOW WITH "Farm to Table..." in regular weight */}
           <div 
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-dark/70 backdrop-blur-sm border border-gold/40 mb-8 transition-all duration-700 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
@@ -87,22 +87,20 @@ export default function Hero() {
           >
             <Shield className="w-4 h-4 text-gold animate-pulse" />
             <span className="text-gold text-sm font-medium">
-              Welcome To A World Class Food Supply Experience Made In Kenya.
+              Farm to Table, Organized, Fair & Disciplined
             </span>
           </div>
 
-          {/* Headline */}
+          {/* Headline - NOW WITH "Welcome To A World Class..." as main headline */}
           <h1 
             className={`font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-8 transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
             style={{ transitionDelay: '300ms' }}
           >
-            Farm to Table,{" "}
             <span className="text-gradient-gold">
-              Organized, Fair
-            </span>{" "}
-            & Disciplined
+              Welcome To A World Class Food Supply Experience Made In Kenya.
+            </span>
           </h1>
 
           {/* Subheadline - TWO COLUMN LAYOUT */}
@@ -118,8 +116,7 @@ export default function Hero() {
                 >
                   <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
                     Fortis delivers world-class food through meticulously planned systems driven by passion for excellence. 
-                    We integrate global best farming practices across thousands of farmers in 36-month farming contract 
-                    partnerships, ensuring quality consistency and supply reliability.
+                    We integrate the best climate smart farming practices across thousands of farmers in 36-month farming contracts, ensuring quality consistency and supply reliability.
                   </p>
                 </div>
                 
@@ -130,8 +127,7 @@ export default function Hero() {
                   style={{ transitionDelay: '600ms' }}
                 >
                   <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
-                    Our zero-deviation and end-to-end approach guarantees natural and safe food without shortcuts by so doing, elevate food 
-                    safety to zero post harvest-chemical residues.
+                    Our end-to-end approach guarantees natural and safe food without fears of post harvest-chemical residues in an enviromentally protected farming ecosystem.
                   </p>
                 </div>
                 
@@ -157,8 +153,7 @@ export default function Hero() {
                 >
                   <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
                     Name the crop, fruit, herb, or livestock that can grow in the middle ecological zone (Kirinyaga & Murang'a) and 25,000+ 
-                    farmers will cultivate it for you so that you can enjoy 36 months of uninterrupted supply sufficiency and 
-                    consistent quality.
+                    farmers will cultivate it for you so that you can enjoy 36 months of uninterrupted supply.The appointed suppliers participate in a joint production planning for every produce.
                   </p>
                 </div>
                 
@@ -170,59 +165,62 @@ export default function Hero() {
                 >
                   <p className="text-sm md:text-base leading-relaxed bg-black/20 backdrop-blur-sm rounded-lg p-4">
                     Fortis Farmers Centre partners with credible & trustworthy suppliers of inputs, seedlings, fertilizers, day-old chicks, 
-                    equipment, etc., who provide direct supplies for 36 months, guaranteeing supply sufficiency and quality consistency.
+                    equipment, etc., who provide direct supplies for 36 months.
                   </p>
                 </div>
                 
                 <div 
-  className={`transition-all duration-700 ${
-    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-  }`}
-  style={{ transitionDelay: '1000ms' }}
->
-  <div className="bg-black/20 backdrop-blur-sm rounded-lg p-3">
-    {/* Summary / Preview */}
-    <p className="text-sm text-white/90 mb-2">
-      Fortis ensures farmers have <strong>guaranteed buyers & pre‑agreed prices</strong> for predictable income, with <strong>cash‑on‑delivery</strong> payments and quality monitoring.
-    </p>
-    
-    {/* Expandable Full Content */}
-    <details className="group">
-      <summary className="cursor-pointer text-gold text-xs font-medium flex items-center justify-between">
-        <span>Read full details</span>
-        <span className="transform transition-transform duration-300 group-open:rotate-180">▼</span>
-      </summary>
-      
-      <div className="mt-3 pt-3 border-t border-gold/20 space-y-3">
-        <div>
-          <p className="text-sm text-white font-medium mb-1">The Fortis Farming Model:</p>
-          <ul className="text-xs text-white/85 space-y-1.5 pl-4">
-            <li className="flex items-start">
-              <span className="text-gold mr-2">•</span>
-              <span><strong>Guaranteed Market:</strong> Known buyers + pre‑agreed prices = predictable farmer income</span>
-            </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2">•</span>
-                  <span><strong>Immediate Payment:</strong> Cash on delivery with group‑based quality monitoring</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2">•</span>
-                  <span><strong>Quality Assurance:</strong> Rigorous compliance to customer specifications</span>
-                </li>
-              </ul>
-            </div>
-                <div>
-                  <p className="text-sm text-white font-medium mb-1">Enhanced Value Chain:</p>
-                  <p className="text-xs text-white/85">
-                    This structured approach improves agricultural credit ratings, enabling partnerships with financial providers to support farmers and all value chain actors.
-                  </p>
-                </div>
-                    <div>
-                      <p className="text-sm text-white font-medium mb-1">Complete System:</p>
-                      <p className="text-xs text-white/85">
-                        Fortis offers an all‑inclusive, end‑to‑end configuration—a truly world‑class food supply experience made in Kenya.
-                      </p>
-                    </div>
+                  className={`transition-all duration-700 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                  }`}
+                  style={{ transitionDelay: '1000ms' }}
+                >
+                  <div className="bg-black/20 backdrop-blur-sm rounded-lg p-3">
+                    {/* Summary / Preview */}
+                    <p className="text-sm text-white/90 mb-2">
+                      Fortis ensures farmers have <strong>known buyers & pre‑agreed prices</strong> for predictable income, with <strong>cash‑on‑delivery</strong> payments and quality monitoring.
+                    </p>
+                    
+                    {/* Expandable Full Content */}
+                    <details className="group">
+                      <summary className="cursor-pointer text-gold text-xs font-medium flex items-center justify-between">
+                        <span>Read full details</span>
+                        <span className="transform transition-transform duration-300 group-open:rotate-180">▼</span>
+                      </summary>
+                      
+                      <div className="mt-3 pt-3 border-t border-gold/20 space-y-3">
+                        <div>
+                          <p className="text-sm text-white font-medium mb-1">The Fortis Farming Model:</p>
+                          <ul className="text-xs text-white/85 space-y-1.5 pl-4">
+                            <li className="flex items-start">
+                              <span className="text-gold mr-2">•</span>
+                              <span><strong>Guaranteed Market:</strong> Known buyers + pre‑agreed prices = predictable farmer income</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-gold mr-2">•</span>
+                              <span><strong>Immediate Payment:</strong> Cash on delivery with group‑based quality monitoring</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-gold mr-2">•</span>
+                              <span><strong>Quality Assurance:</strong> Rigorous compliance to customer specifications</span>
+                            </li>
+                          </ul>
+                        </div>
+                        
+                        <div>
+                          <p className="text-sm text-white font-medium mb-1">Enhanced Value Chain:</p>
+                          <p className="text-xs text-white/85">
+                            This structured approach improves agricultural credit ratings, enabling partnerships with financial providers to support farmers and all value chain actors.
+                          </p>
+                        </div>
+                        
+                        <div>
+                          <p className="text-sm text-white font-medium mb-1">Complete System:</p>
+                          <p className="text-xs text-white/85">
+                            Fortis offers an all‑inclusive, end‑to‑end configuration—a truly world‑class food supply experience made in Kenya.
+                          </p>
+                        </div>
+                        
                         <div className="pt-2">
                           <p className="text-gold text-sm font-medium italic">
                             Level up & plug in to this amazing experience.

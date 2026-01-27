@@ -101,13 +101,12 @@ export default function SupplyCircuit() {
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-          <span className="text-accent font-semibold text-sm uppercase tracking-wider">Precision Model</span>
+          <span className="text-accent font-semibold text-sm uppercase tracking-wider">Precision Farming Model</span>
           <h2 className="font-serif text-2xl md:text-4xl font-bold text-foreground mt-4 mb-4 md:mb-6">
-            The Fortis Food Supply System
+            The Fortis Food Supply Experience.
           </h2>
           <p className="text-muted-foreground text-sm md:text-lg">
-            A controlled system from contracted farms to global markets, with multi-channel distribution 
-            guided by certified quality experts.
+            Fortis operates a highly-structured system with standard operating procedures derived from the best farming practices.
           </p>
         </div>
 
@@ -118,7 +117,7 @@ export default function SupplyCircuit() {
             <div className="flex justify-center mb-8">
               <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-primary to-primary/80 flex flex-col items-center justify-center text-center p-3 shadow-elevated border-4 border-background">
                 <span className="font-serif text-xl md:text-2xl font-bold text-primary-foreground">FORTIS</span>
-                <span className="text-primary-foreground/80 text-xs mt-1">Food Supply System</span>
+                <span className="text-primary-foreground/80 text-xs mt-1">Food Supply Experience</span>
               </div>
             </div>
 

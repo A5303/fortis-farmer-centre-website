@@ -1,7 +1,7 @@
 ﻿import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { Send, Building2, Package, Calendar, MessageSquare } from "lucide-react";
+import { Send, Building2, Package, Calendar, MessageSquare, Truck } from "lucide-react";
 
 // All products from your products page
 const products = [
@@ -171,29 +171,34 @@ export default function Quote() {
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="volumeMonthly" className="block text-sm font-medium text-foreground mb-2">
-                        Estimated Monthly Volume (kg)
+                        Estimated Monthly Volume *
                       </label>
                       <select
                         id="volumeMonthly"
                         name="volumeMonthly"
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
+                        required
                       >
                         <option value="">Select volume range</option>
-                        <option value="1000-5000">1,000 - 5,000 kg</option>
-                        <option value="5000-10000">5,000 - 10,000 kg</option>
-                        <option value="10000-25000">10,000 - 25,000 kg</option>
-                        <option value="25000-50000">25,000 - 50,000 kg</option>
-                        <option value="50000+">50,000+ kg</option>
+                        <option value="0-1000">0 - 1,000 tonnes</option>
+                        <option value="1000-5000">1,000 - 5,000 tonnes</option>
+                        <option value="5000-10000">5,000 - 10,000 tonnes</option>
+                        <option value="10000-25000">10,000 - 25,000 tonnes</option>
+                        <option value="25000-50000">25,000 - 50,000 tonnes</option>
+                        <option value="50000-75000">50,000 - 75,000 tonnes</option>
+                        <option value="75000-100000">75,000 - 100,000 tonnes</option>
+                        <option value="100000+">100,000+ tonnes</option>
                       </select>
                     </div>
                     <div>
                       <label htmlFor="contractLength" className="block text-sm font-medium text-foreground mb-2">
-                        Preferred Contract Length
+                        Preferred Contract Length *
                       </label>
                       <select
                         id="contractLength"
                         name="contractLength"
                         className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
+                        required
                       >
                         <option value="">Select duration</option>
                         <option value="spot">Spot Purchase</option>
@@ -205,9 +210,83 @@ export default function Quote() {
                     </div>
                   </div>
 
+                  {/* NEW: Supply Frequency Section */}
+                  <div>
+                    <h3 className="font-semibold text-foreground flex items-center gap-2 mb-4">
+                      <Truck className="w-5 h-5 text-gold" />
+                      Supply Frequency *
+                    </h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      <div className="relative">
+                        <input
+                          type="radio"
+                          id="frequency-daily"
+                          name="supplyFrequency"
+                          value="daily"
+                          className="hidden peer"
+                          required
+                        />
+                        <label
+                          htmlFor="frequency-daily"
+                          className="block p-4 rounded-lg border-2 text-sm font-medium text-center cursor-pointer transition-all border-border bg-background text-muted-foreground hover:border-gold/50 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-foreground"
+                        >
+                          Daily
+                        </label>
+                      </div>
+                      <div className="relative">
+                        <input
+                          type="radio"
+                          id="frequency-weekly"
+                          name="supplyFrequency"
+                          value="weekly"
+                          className="hidden peer"
+                          required
+                        />
+                        <label
+                          htmlFor="frequency-weekly"
+                          className="block p-4 rounded-lg border-2 text-sm font-medium text-center cursor-pointer transition-all border-border bg-background text-muted-foreground hover:border-gold/50 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-foreground"
+                        >
+                          Weekly
+                        </label>
+                      </div>
+                      <div className="relative">
+                        <input
+                          type="radio"
+                          id="frequency-biweekly"
+                          name="supplyFrequency"
+                          value="biweekly"
+                          className="hidden peer"
+                          required
+                        />
+                        <label
+                          htmlFor="frequency-biweekly"
+                          className="block p-4 rounded-lg border-2 text-sm font-medium text-center cursor-pointer transition-all border-border bg-background text-muted-foreground hover:border-gold/50 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-foreground"
+                        >
+                          Bi‑Weekly
+                        </label>
+                      </div>
+                      <div className="relative">
+                        <input
+                          type="radio"
+                          id="frequency-monthly"
+                          name="supplyFrequency"
+                          value="monthly"
+                          className="hidden peer"
+                          required
+                        />
+                        <label
+                          htmlFor="frequency-monthly"
+                          className="block p-4 rounded-lg border-2 text-sm font-medium text-center cursor-pointer transition-all border-border bg-background text-muted-foreground hover:border-gold/50 peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-foreground"
+                        >
+                          Monthly
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
                   <div>
                     <label htmlFor="deliveryLocation" className="block text-sm font-medium text-foreground mb-2">
-                      Delivery Location
+                      Delivery Location *
                     </label>
                     <input
                       id="deliveryLocation"
@@ -215,6 +294,7 @@ export default function Quote() {
                       type="text"
                       className="w-full h-12 px-4 rounded-lg border border-input bg-background text-foreground"
                       placeholder="City, Country or Port"
+                      required
                     />
                   </div>
                 </div>

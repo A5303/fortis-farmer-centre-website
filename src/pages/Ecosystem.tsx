@@ -14,7 +14,7 @@ import {
   BadgeCheck,
   Globe,
   Target,
-  GraduationCap,
+  //GraduationCap,
   ClipboardCheck
 } from "lucide-react";
 
@@ -70,40 +70,6 @@ const Ecosystem = () => {
                       </ul>
                       <p className="text-foreground font-medium mt-4">
                         Stop leaving money in the field. Let your farm work for you.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Farming Personnel Training */}
-                <div className="mb-10">
-                  <div className="flex items-start gap-3 mb-4">
-                    <GraduationCap className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
-                    <div>
-                      <h3 className="font-semibold text-foreground text-lg mb-2">Farming Personnel Training</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Eliminate preventable losses. Fortis provides on-site training in clear, practical language:
-                      </p>
-                      <div className="grid grid-cols-2 gap-3 mb-4">
-                        <div className="bg-primary/5 rounded-lg p-3">
-                          <div className="text-sm font-medium text-foreground mb-1">Heat & Illness Detection</div>
-                          <div className="text-xs text-muted-foreground">Sick animals, crop diseases</div>
-                        </div>
-                        <div className="bg-primary/5 rounded-lg p-3">
-                          <div className="text-sm font-medium text-foreground mb-1">Optimal Practices</div>
-                          <div className="text-xs text-muted-foreground">Flowering, fruiting, feeding</div>
-                        </div>
-                        <div className="bg-primary/5 rounded-lg p-3">
-                          <div className="text-sm font-medium text-foreground mb-1">Hands-On Training</div>
-                          <div className="text-xs text-muted-foreground">Practical demonstrations</div>
-                        </div>
-                        <div className="bg-primary/5 rounded-lg p-3">
-                          <div className="text-sm font-medium text-foreground mb-1">Clear Communication</div>
-                          <div className="text-xs text-muted-foreground">Language your team understands</div>
-                        </div>
-                      </div>
-                      <p className="text-foreground font-medium">
-                        Transform inconsistency into reliable, skilled farm management.
                       </p>
                     </div>
                   </div>
@@ -186,7 +152,7 @@ const Ecosystem = () => {
                   Traceable, <span className="text-accent">Quality-Controlled</span> Food
                 </h2>
                 <p className="text-muted-foreground mb-8 text-lg">
-                  We deliver traceable, quality-controlled food through 10,000+ FarmFresh Stores, 
+                  We deliver traceable, quality-controlled food through 10,000+ Fortis FarmFresh Shops, 
                   export channels, and bulk distribution, ensuring every product carries verified 
                   farm-to-table transparency.
                 </p>
@@ -197,7 +163,7 @@ const Ecosystem = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground">FarmFresh Store Network</h3>
-                      <p className="text-muted-foreground text-sm">Nationwide retail presence with consistent quality standards</p>
+                      <p className="text-muted-foreground text-sm">Organized local food supply system that gurantees quality consistency and supply reliability</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -206,7 +172,7 @@ const Ecosystem = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground">Export & Bulk Distribution</h3>
-                      <p className="text-muted-foreground text-sm">International markets and large-scale supply capabilities</p>
+                      <p className="text-muted-foreground text-sm">Organized glocal food supply system that gurantees quality consistency and supply reliability</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -215,7 +181,7 @@ const Ecosystem = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground">Farm-to-Table Transparency</h3>
-                      <p className="text-muted-foreground text-sm">Complete traceability from farm origin to final delivery</p>
+                      <p className="text-muted-foreground text-sm">Organized food supply system that gurantees quality consistency and supply reliability</p>
                     </div>
                   </div>
                 </div>
