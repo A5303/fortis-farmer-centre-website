@@ -30,14 +30,49 @@ const traceabilitySteps = [
 const regions = [
   {
     name: "Kirinyaga County",
-    farms: 10000,
+    //farms: 10000,
     products: ["French Beans", "Tomatoes", "Peppers", "Courgettes"],
     certifications: ["In Progress"],
   },
   {
     name: "Murang'a County",
-    farms: 15000,
+    //farms: 15000,
     products: ["Avocados", "Bananas", "Macadamia", "Mangoes"],
+    certifications: ["In Progress"],
+  },
+  {
+    name: "Kiambu County",
+    //farms: 8000,
+    products: ["Dairy"],
+    certifications: ["In Progress"],
+  },
+  {
+    name: "Nyandarua County",
+    //farms: 7000,
+    products: ["Potatoes", "Carrots", "Cabbages", "Peas"],
+    certifications: ["In Progress"],
+  },
+  {
+    name: "Embu County",
+    //farms: 6000,
+    products: ["Macadamia", "Avocados", "Mangoes"],
+    certifications: ["In Progress"],
+  },
+  {
+    name: "Nyeri County",
+    //farms: 9000,
+    products: ["Avocados", "Macadamia"],
+    certifications: ["In Progress"],
+  },
+  {
+    name: "Meru County",
+    products: ["Bananas"],
+    certifications: ["In Progress"],
+  },
+  {
+    name: "Tharaka Nithi County",
+    //farms: 5000,
+    products: ["Green Grams", "Sorghum", "Mangoes", "Pigeon Peas"],
     certifications: ["In Progress"],
   },
 ];
@@ -112,14 +147,14 @@ export default function Traceability() {
                 Our Partner Farm Regions
               </h2>
               <p className="text-muted-foreground text-lg">
-                We work with 25000+ certified farms in Kenya's most productive agricultural regions.
+                We work with 69000+ certified farms in Kenya's most productive agricultural regions.
               </p>
             </div>
 
-            {/* Changed to flex for centering */}
-            <div className="flex flex-wrap justify-center gap-6 max-w-2xl mx-auto">
+            {/* Changed to grid for better responsiveness */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {regions.map((region, index) => (
-                <div key={index} className="bg-card rounded-2xl p-6 shadow-card hover:shadow-elevated transition-all duration-300 w-full md:w-[calc(50%-12px)] min-w-[300px]">
+                <div key={index} className="bg-card rounded-2xl p-6 shadow-card hover:shadow-elevated transition-all duration-300">
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-10 h-10 rounded-lg bg-gold/20 flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5 text-gold" />
@@ -129,7 +164,6 @@ export default function Traceability() {
                         {region.name}
                       </h3>
                       <p className="text-sm text-muted-foreground">
-                        {region.farms} partner farms
                       </p>
                     </div>
                   </div>

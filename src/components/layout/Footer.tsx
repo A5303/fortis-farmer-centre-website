@@ -8,12 +8,12 @@ export default function Footer() {
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
 
- const scrollToTop = () => {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-    };
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
 
   return (
     <footer className="bg-primary text-primary-foreground">
@@ -31,16 +31,16 @@ export default function Footer() {
                 { name: "Traceability", href: "/traceability" },
                 { name: "Quality Standards", href: "/quality" },
                 { name: "Request Quote", href: "/quote" },
-               ].map((link) => (
-              <li key={link.name}>
-                <Link
-                  to={link.href}
-                  onClick={scrollToTop} // Simple - always scroll to top when clicked
-                  className="text-primary-foreground/80 hover:text-gold transition-colors text-sm"
-                >
-                  {link.name}
-                </Link>
-              </li>
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.href}
+                    onClick={scrollToTop}
+                    className="text-primary-foreground/80 hover:text-gold transition-colors text-sm"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -52,6 +52,12 @@ export default function Footer() {
               {[
                 "Kirinyaga County",
                 "Murang'a County",
+                "Kiambu County",
+                "Nyandarua County",
+                "Embu County",
+                "Nyeri County",
+                "Meru County",
+                "Tharaka Nithi County",
               ].map((region) => (
                 <li key={region} className="flex items-center gap-2 text-primary-foreground/80 text-sm">
                   <MapPin className="w-4 h-4 text-gold" />
@@ -86,7 +92,7 @@ export default function Footer() {
                 <MapPin className="w-5 h-5 text-gold shrink-0" />
                 Murang'a, Kenya<br />
                 Fortis Business Park, Maragwa<br />
-                Off Kenol-Murang’a Road<br />
+                Off Kenol-Murang'a Road<br />
               </li>
             </ul>
           </div>
@@ -94,17 +100,16 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-primary-foreground/20">
-        {/* Copyright centered */}
-        <p className="text-primary-foreground/60 text-sm text-center mb-4">
-          © 2026 Fortis Farmers Centre. All rights reserved.
-        </p>
-        
-        {/* Links centered below */}
-        <div className="flex justify-center items-center gap-6 text-sm text-primary-foreground/60">
-          <Link to="/privacy-policy" className="hover:text-gold transition-colors">Privacy Policy</Link>
-          <Link to="/terms-of-service" className="hover:text-gold transition-colors">Terms of Service</Link>
-
-        </div>
+          {/* Copyright centered */}
+          <p className="text-primary-foreground/60 text-sm text-center mb-4">
+            © 2026 Fortis Farmers Centre. All rights reserved.
+          </p>
+          
+          {/* Links centered below */}
+          <div className="flex justify-center items-center gap-6 text-sm text-primary-foreground/60">
+            <Link to="/privacy-policy" className="hover:text-gold transition-colors">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="hover:text-gold transition-colors">Terms of Service</Link>
+          </div>
         </div>
       </div>
     </footer>

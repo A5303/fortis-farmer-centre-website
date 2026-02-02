@@ -12,7 +12,7 @@ const products = [
     description: "Premium export-quality Hass avocados from Murang'a highlands. Rich, creamy texture perfect for processing.",
     moq: "1,000 kg",
     seasons: "Mar-Sep",
-    certifications: ["GlobalG.A.P", "KEPHIS"],
+    //certifications: ["GlobalG.A.P", "KEPHIS"],
   },
   {
     name: "French Beans",
@@ -20,7 +20,7 @@ const products = [
     description: "Fresh, tender French beans and kidney beans from Kirinyaga. Ideal for export and local processing.",
     moq: "1,000 kg",
     seasons: "Year-round",
-    certifications: ["GlobalG.A.P", "Organic"],
+   // certifications: ["GlobalG.A.P", "Organic"],
   },
   {
     name: "Fresh Tomatoes",
@@ -28,7 +28,7 @@ const products = [
     description: "Vine-ripened tomatoes from our partner farms. Consistent supply for food processors and wholesalers.",
     moq: "1,000 kg",
     seasons: "Year-round",
-    certifications: ["KEPHIS", "KS EAS"],
+    //certifications: ["KEPHIS", "KS EAS"],
   },
 ];
 
@@ -90,18 +90,6 @@ export default function ProductsPreview() {
                     <span className="text-muted-foreground">Season:</span>
                     <span className="font-semibold text-foreground ml-1">{product.seasons}</span>
                   </div>
-                </div>
-
-                {/* Certifications */}
-                <div className="flex flex-wrap gap-2">
-                  {product.certifications.map((cert, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium"
-                    >
-                      {cert}
-                    </span>
-                  ))}
                 </div>
               </div>
             </div>
